@@ -15,7 +15,7 @@ LIMITATION: назви класів STL-10 дуже прості ('cat', 'ship')
 import numpy as np
 import pandas as pd
 
-from stl_data import STL10_CLASSES, load_stl10, build_label_remap, get_labels, make_splits
+from stl_data import STL10_CLASSES, load_labels, make_splits
 
 TEMPLATES = {
     "name_only": ["{}"],
@@ -62,9 +62,7 @@ def evaluate(proba, y):
 
 
 if __name__ == "__main__":
-    data = load_stl10()
-    remap = build_label_remap(data["train"])
-    y_train, y_test = get_labels(data["train"], remap), get_labels(data["test"], remap)
+    y_train, y_test = load_labels()
     splits = make_splits(y_train)
     f_train = np.load("features/clip_train.npy")
     f_test = np.load("features/clip_test.npy")

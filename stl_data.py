@@ -26,6 +26,20 @@ def load_stl10():
     return {"train": ds["train"], "test": ds["test"], "unlabeled": ds["unlabeled"]}
 
 
+def load_labels(cache="labels.npz"):
+    """y_train (5000,), y_test (8000,) in STL10_CLASSES order, cached to a small file.
+    First call downloads the dataset (~2 GB); later calls (and teammates, if the cache is on
+    the shared Drive folder) just read labels.npz -- no download needed for experiments."""
+    if os.path.exists(cache):
+        z = np.load(cache)
+        return z["y_train"], z["y_test"]
+    data = load_stl10()
+    remap = build_label_remap(data["train"])
+    y_train, y_test = get_labels(data["train"], remap), get_labels(data["test"], remap)
+    np.savez(cache, y_train=y_train, y_test=y_test)
+    return y_train, y_test
+
+
 def build_label_remap(hf_split):
     """Map dataset label index -> our index in STL10_CLASSES (0..9).
 

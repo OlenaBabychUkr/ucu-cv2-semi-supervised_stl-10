@@ -43,7 +43,7 @@ import numpy as np
 import pandas as pd
 
 from ssl_core import run
-from stl_data import load_stl10, build_label_remap, get_labels, make_splits
+from stl_data import load_labels, make_splits
 
 SEEDS = [0, 1, 2]
 BASE = dict(backbone="clip", labels_per_class=10, unlabeled_source="stl_unlabeled",
@@ -103,9 +103,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="results.csv")
     args = ap.parse_args()
 
-    data = load_stl10()
-    remap = build_label_remap(data["train"])
-    y_train, y_test = get_labels(data["train"], remap), get_labels(data["test"], remap)
+    y_train, y_test = load_labels()
     splits = make_splits(y_train)
 
     done = set()
