@@ -137,5 +137,5 @@ if __name__ == "__main__":
                   f"frac={cfg['frac']} sel={cfg['selection'][:3]} noise={cfg['label_noise']} "
                   f"imb={cfg['imbalance']} q={int(cfg['quota'])} np={cfg['n_pseudo']} "
                   f"s={cfg['seed']} | "
-                  f"sup={rows[0]['val_acc']:.3f} -> ssl={last['val_acc']:.3f} "
+                  f"VAL sup={rows[0]['val_acc']:.3f} -> ssl={last['val_acc']:.3f} "
                   f"cov={last['coverage']:.2f}", flush=True)
