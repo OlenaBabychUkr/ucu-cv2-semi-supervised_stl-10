@@ -30,6 +30,8 @@ CFG = ["exp", "backbone", "labels_per_class", "unlabeled_source", "n_unlabeled",
 # Validated categorical palette (fixed order) + markers so identity is never colour-alone.
 COLORS = ["#257de0", "#f47230", "#00b894"]
 MARKERS = ["o", "s", "^"]
+# Ordinal ramp (one hue, light -> dark) for ORDERED series such as frac or n_unlabeled.
+RAMP = ["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0f4a96"]
 INK, SEC, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": SEC, "axes.labelcolor": INK,
                      "xtick.color": SEC, "ytick.color": SEC,
@@ -155,9 +157,26 @@ def plot_iterations(df, exp, by=None):
     by = by or [c for c in (VIEWS[exp].get("hue"), VIEWS[exp]["x"]) if c]
     t = df[df.exp == exp].groupby(by + ["iter"]).test_acc.mean().unstack(by) * 100
     fig, ax = plt.subplots(figsize=(6, 4))
+    ordered = len(by) == 1 and pd.api.types.is_numeric_dtype(df[by[0]])
     for i, col in enumerate(t.columns):
-        ax.plot(t.index, t[col], color=COLORS[i % 3], marker=MARKERS[i % 3],
-                ls=["-", "--", ":"][i // 3 % 3], lw=2, ms=6, label=str(col))
+        if ordered:  # one series per value of an ordered variable -> light-to-dark ramp
+            ramp = np.linspace(0, len(RAMP) - 1, len(t.columns)).round().astype(int)
+            style = dict(color=RAMP[ramp[i]], marker="o", ls="-")
+        else:
+            style = dict(color=COLORS[i % 3], marker=MARKERS[i % 3],
+                         ls=["-", "--", ":"][i // 3 % 3])
+        ax.plot(t.index, t[col], lw=2, ms=6, label=str(col), **style)
+    lo, hi = np.nanmin(t.values), np.nanmax(t.values)
+    if ordered:  # direct labels at line ends, spread apart so they never overlap
+        ends = sorted((t[c].iloc[-1], str(c)) for c in t.columns)
+        gap, ys = 0.06 * max(hi - lo, 1e-9), []
+        for y, _ in ends:
+            ys.append(max(y, ys[-1] + gap) if ys else y)
+        for (y, name), yl in zip(ends, ys):
+            ax.annotate(name, (t.index[-1], y), xytext=(t.index[-1] + 0.12, yl),
+                        va="center", fontsize=8, color=INK, annotation_clip=False)
+    ax.text(0.99, 0.02, f"y range: {hi - lo:.2f} pp", transform=ax.transAxes,
+            ha="right", fontsize=8, color=SEC)
     ax.set_xlabel("self-training iteration (0 = supervised only)")
     ax.set_ylabel("test accuracy, %")
     ax.grid(axis="y", color=GRID)
