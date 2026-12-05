@@ -31,7 +31,7 @@ def l2n(x):
     return x / (np.linalg.norm(x, axis=-1, keepdims=True) + 1e-8)
 
 
-def text_embeddings(templates, model_name="ViT-B-16", pretrained="openai"):
+def text_embeddings(templates, model_name="ViT-B-16-quickgelu", pretrained="openai"):
     """One embedding per class: mean of the normalised embeddings of all its prompts."""
     import open_clip
     import torch

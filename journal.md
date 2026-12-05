@@ -96,3 +96,13 @@ Negative results count.
   Extra metric: mean confidence of the selected images.
 - **Result:**
 - **Conclusion:**
+
+## E0c — CLIP activation mismatch (bug fix), 2026-12-05
+- **Observed:** open_clip warned "QuickGELU mismatch ... pretrained tag 'openai' (quick_gelu=True)".
+  The first version loaded OpenAI CLIP weights into the `ViT-B-16` config (standard GELU), so every
+  layer computed a slightly different activation than the one the weights were trained with.
+- **Fix:** config `ViT-B-16-quickgelu`; CLIP features re-extracted, all CLIP experiments re-run.
+  Old results kept in `results_old_gelu/` for comparison.
+- **Before fix:** linear probe (4000 labels) 98.9%; zero-shot test 97.4% (name) / 97.7% (photo) /
+  97.6% (ensemble). **After fix:** _fill in_.
+- *(LLM appendix: bug in LLM-written code, caught via the library warning.)*

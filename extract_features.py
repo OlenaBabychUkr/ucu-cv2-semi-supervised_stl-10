@@ -11,6 +11,9 @@ Run on GPU (Colab T4 ok): ~5-8 min per backbone. Output: features/<backbone>_<sp
     clip            -- CLIP ViT-B/16, навчений на парах картинка-текст з інтернету.
 - Картинки 96 px збільшуємо до 224, бо на такому розмірі бекбони навчались.
 - Нормалізація: кожна модель має свої mean/std -- беремо їх з конфігу моделі.
+- CLIP: конфіг 'ViT-B-16-quickgelu'. Ваги OpenAI навчені з активацією QuickGELU; зі звичайним
+  'ViT-B-16' (GELU) модель завантажується з попередженням і рахує трохи інші ознаки
+  (баг першої версії, див. журнал / LLM-додаток).
 - УВАГА (limitation): STL-10 зібраний з ImageNet, тож ImageNet-модель могла бачити
   дуже схожі/ті самі зображення -> її результат може бути завищеним.
 """
@@ -36,7 +39,7 @@ def get_backbone(name, device):
     elif name == "clip":
         import open_clip
         model, _, transform = open_clip.create_model_and_transforms(
-            "ViT-B-16", pretrained="openai")
+            "ViT-B-16-quickgelu", pretrained="openai")  # OpenAI weights use QuickGELU
         encode = model.encode_image  # 512-d image embedding
     else:
         raise ValueError(name)
