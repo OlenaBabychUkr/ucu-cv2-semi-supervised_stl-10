@@ -61,12 +61,12 @@ class BasicBlock(nn.Module):
 
     def __init__(self, in_planes, out_planes, stride, drop_rate=0.0):
         super().__init__()
-        self.bn1 = nn.BatchNorm2d(in_planes, momentum=0.001)
+        self.bn1 = nn.BatchNorm2d(in_planes)
         self.relu1 = nn.LeakyReLU(negative_slope=0.1, inplace=True)
         self.conv1 = nn.Conv2d(
             in_planes, out_planes, kernel_size=3, stride=stride, padding=1, bias=False
         )
-        self.bn2 = nn.BatchNorm2d(out_planes, momentum=0.001)
+        self.bn2 = nn.BatchNorm2d(out_planes)
         self.relu2 = nn.LeakyReLU(negative_slope=0.1, inplace=True)
         self.conv2 = nn.Conv2d(
             out_planes, out_planes, kernel_size=3, stride=1, padding=1, bias=False
@@ -128,7 +128,7 @@ class WideResNet(nn.Module):
         self.block1 = NetworkBlock(n, channels[0], channels[1], stride=1, drop_rate=drop_rate)
         self.block2 = NetworkBlock(n, channels[1], channels[2], stride=2, drop_rate=drop_rate)
         self.block3 = NetworkBlock(n, channels[2], channels[3], stride=2, drop_rate=drop_rate)
-        self.bn1 = nn.BatchNorm2d(channels[3], momentum=0.001)
+        self.bn1 = nn.BatchNorm2d(channels[3])
         self.relu = nn.LeakyReLU(negative_slope=0.1, inplace=True)
         self.fc = nn.Linear(channels[3], num_classes)
         self.n_channels = channels[3]
@@ -156,7 +156,7 @@ class WideResNet(nn.Module):
 class ModelEMA:
     """Exponential Moving Average over state_dict (stabilises FixMatch validation)."""
 
-    def __init__(self, model, decay=0.999):
+    def __init__(self, model, decay=0.99):
         self.ema = copy.deepcopy(model).eval()
         self.decay = decay
         for p in self.ema.parameters():
@@ -330,7 +330,7 @@ def train_mode(
     weight_decay=5e-4,
     threshold=0.95,
     lambda_u=1.0,
-    ema_decay=0.999,
+    ema_decay=0.99,
     warmup_steps=100,
     workers=2,
     log_csv="results/fixmatch_log.csv",
@@ -481,6 +481,7 @@ def train_mode(
         unsup_losses.append(float(loss_unsup.item()))
 
         if step % eval_every == 0 or step == steps:
+            raw_val = evaluate_model(model, dl_val, device)
             val_acc = evaluate_model(ema.ema, dl_val, device)
             m_ratio = float(np.mean(mask_ratios)) if mask_ratios else np.nan
             p_acc = (
@@ -525,6 +526,7 @@ def train_mode(
                     "loss_unsup": lu_mean,
                     "mask_ratio": m_ratio,
                     "pseudo_acc": p_acc,
+                    "raw_val_acc": raw_val,
                     "val_acc": val_acc,
                     "best_val": best_val,
                     "elapsed_s": round(time.time() - t0, 1),
@@ -536,7 +538,7 @@ def train_mode(
             m_str = f" mask={m_ratio:.3f}" if not np.isnan(m_ratio) else ""
             print(
                 f"  step {step:4d}/{steps} | loss_s={ls_mean:.3f} loss_u={lu_mean:.3f}"
-                f"{m_str}{p_str} | val={val_acc:.3f} (best={best_val:.3f} @ {best_step})",
+                f"{m_str}{p_str} | raw={raw_val:.3f} val={val_acc:.3f} (best={best_val:.3f} @ {best_step})",
                 flush=True,
             )
             sup_losses, unsup_losses, mask_ratios = [], [], []
