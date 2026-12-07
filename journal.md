@@ -106,3 +106,10 @@ Negative results count.
 - **Before fix:** linear probe (4000 labels) 98.9%; zero-shot test 97.4% (name) / 97.7% (photo) /
   97.6% (ensemble). **After fix:** _fill in_.
 - *(LLM appendix: bug in LLM-written code, caught via the library warning.)*
+
+## E11 — End-to-end FixMatch from scratch (WideResNet-28-2)
+- **Hypothesis:** unlike frozen random features (`E2`), training a `WideResNet-28-2` end-to-end from scratch with FixMatch (`weak` + `strong` RandAugment consistency at threshold `0.95`) will give a large gain (+10–25 pp) over the supervised baseline at 25 labels/class, because gradients from unlabelled images learn invariant visual features (with zero ImageNet leakage). `clean` U will outperform `stl_unlabeled`, because some OOD images in `stl_unlabeled` will cross `0.95` and corrupt feature learning.
+  Competing: the strict `0.95` confidence threshold + strong augmentations filter out most OOD images, so `stl_unlabeled` (20k) matches or beats `clean` U (3.75k) thanks to more confident in-domain examples.
+- **Ran:** `fixmatch.py` (`WideResNet-28-2`, 96×96, SGD + cosine + EMA, 4000 steps, 25 labels/class, seed 0) in 3 modes: `supervised` vs `fixmatch_clean` (3750 U, measuring `pseudo_acc`) vs `fixmatch_stl_unlabeled` (20k U). Best checkpoint chosen on `val` only.
+- **Result:**
+- **Conclusion:**
