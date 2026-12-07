@@ -427,6 +427,42 @@ def _gradcam_from_module(forward_fn, target_layer, x_tensor, target_class):
         handle.remove()
 
 
+def _extract_qk_attention(x_ln, attn):
+    """Compute last-layer CLS-to-patch attention grid across open_clip / MHA variants."""
+    if x_ln.shape[0] != 1:
+        x_ln = x_ln.transpose(0, 1)
+    B, L, D = x_ln.shape
+    num_heads = attn.num_heads
+    head_dim = getattr(attn, "head_dim", D // num_heads)
+
+    if getattr(attn, "in_proj_weight", None) is not None:
+        qkv = F.linear(x_ln, attn.in_proj_weight, getattr(attn, "in_proj_bias", None))
+        q, k, _ = qkv.chunk(3, dim=-1)
+    elif hasattr(attn, "qkv"):
+        qkv = attn.qkv(x_ln)
+        q, k, _ = qkv.chunk(3, dim=-1)
+    elif hasattr(attn, "q_proj") and hasattr(attn, "k_proj"):
+        q = attn.q_proj(x_ln)
+        k = attn.k_proj(x_ln)
+    else:
+        raise AttributeError(
+            f"Unsupported attention module {type(attn).__name__}; attrs={dir(attn)}"
+        )
+
+    q = q.view(B, L, num_heads, head_dim).permute(0, 2, 1, 3)  # (B, H, L, d)
+    k = k.view(B, L, num_heads, head_dim).permute(0, 2, 1, 3)
+    if getattr(attn, "q_norm", None) is not None:
+        q = attn.q_norm(q)
+    if getattr(attn, "k_norm", None) is not None:
+        k = attn.k_norm(k)
+
+    scores = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(head_dim)
+    weights = F.softmax(scores, dim=-1)
+    cls_patch = weights[0, :, 0, 1:].mean(dim=0)
+    g = int(round(math.sqrt(cls_patch.numel())))
+    return cls_patch.view(g, g).detach().cpu().numpy()
+
+
 def run_clip_attention_explanations(
     test_source, y_true, proba, corr_idx, wrong_idx, out_path, device
 ):
@@ -440,35 +476,19 @@ def run_clip_attention_explanations(
 
     block = model.visual.transformer.resblocks[-1]
     attn = block.attn
-    num_heads = attn.num_heads
-    head_dim = attn.embed_dim // num_heads
     captured = {}
 
     def _ln_hook(_mod, _inp, out):
         captured["x"] = out.detach()
 
     handle = block.ln_1.register_forward_hook(_ln_hook)
-    y_pred = proba.argmax(1)
 
     def _attn_for(idx):
         pil = _get_image_rgb(test_source, idx)
         x_img = preprocess(pil).unsqueeze(0).to(device)
         with torch.no_grad():
             model.encode_image(x_img)
-        x_ln = captured["x"]
-        # Normalize to (batch=1, seq_len, dim) regardless of batch_first setting
-        if x_ln.shape[0] != 1:
-            x_ln = x_ln.transpose(0, 1)
-        qkv = F.linear(x_ln, attn.in_proj_weight, attn.in_proj_bias)
-        B, L, _ = qkv.shape
-        qkv = qkv.view(B, L, 3, num_heads, head_dim)
-        q = qkv[:, :, 0].permute(0, 2, 1, 3)  # (B, H, L, d)
-        k = qkv[:, :, 1].permute(0, 2, 1, 3)
-        scores = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(head_dim)
-        weights = F.softmax(scores, dim=-1)
-        cls_patch = weights[0, :, 0, 1:].mean(dim=0)  # (196,)
-        g = int(round(math.sqrt(cls_patch.numel())))
-        return cls_patch.view(g, g).cpu().numpy()
+        return _extract_qk_attention(captured["x"], attn)
 
     try:
         corr_maps = [_attn_for(i) for i in corr_idx]
@@ -648,6 +668,21 @@ def run_smoke_test():
             torch.device("cpu"),
         )
         assert os.path.exists(os.path.join(fig_dir, "error_fixmatch_gradcam.png"))
+
+        # Test _extract_qk_attention on both nn.MultiheadAttention and open_clip-like Attention (no embed_dim)
+        mha = torch.nn.MultiheadAttention(32, 4)
+        hm1 = _extract_qk_attention(torch.randn(17, 1, 32), mha)
+        assert hm1.shape == (4, 4)
+
+        class _MockAttn(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.num_heads = 4
+                self.qkv = torch.nn.Linear(32, 96)
+
+        hm2 = _extract_qk_attention(torch.randn(1, 17, 32), _MockAttn())
+        assert hm2.shape == (4, 4)
+
         print("SMOKE TEST PASSED (n_errors=", meta["n_errors"], "exported=", n_exp, ")")
 
 
