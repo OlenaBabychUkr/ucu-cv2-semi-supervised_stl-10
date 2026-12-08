@@ -288,9 +288,9 @@ h1,h2{line-height:1.2}h2{margin-top:2em}table{border-collapse:collapse;width:100
 th,td{border-bottom:1px solid #ccd5dd;padding:8px;text-align:left}th{background:#edf2f6}.table{overflow-x:auto}
 img{display:block;max-width:100%;height:auto;margin:20px auto}code{background:#f0f2f4;padding:2px 4px}
 a{color:#1459a1}@page{size:A4;margin:14mm}
-@media print{body{font-size:10pt;line-height:1.3;margin:0;padding:0;max-width:none}
+@media print{body{font-size:10pt;line-height:1.25;margin:0;padding:0;max-width:none}
 h1{font-size:17pt;margin:0 0 12px}h2{font-size:12pt;margin:14px 0 6px;break-after:avoid}
-p{margin:6px 0}table{font-size:9pt}th,td{padding:5px}tr{break-inside:avoid}
+p{margin:6px 0}table{font-size:9pt}th,td{padding:3px 5px}tr{break-inside:avoid}
 .table{overflow:visible}img{max-height:24cm;object-fit:contain}}
 </style><body>'''+ '\n'.join(blocks)+'</body></html>', encoding='utf-8')
 
