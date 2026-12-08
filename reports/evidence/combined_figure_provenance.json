@@ -1,0 +1,32 @@
+{
+  "source": "notebooks/notebooke1cb249647.ipynb",
+  "source_sha256": "baa839b7c6d166d4faa11204f7432035250a66d0fee738bf459caa5ad2e95cd3",
+  "figures": [
+    {
+      "file": "combined_dynamics.png",
+      "source_cell": 16,
+      "selected_stage": "all displayed stages"
+    },
+    {
+      "file": "combined_loss_components.png",
+      "source_cell": 18,
+      "selected_stage": "all displayed stages"
+    },
+    {
+      "file": "combined_run_control_confusion.png",
+      "source_cell": 26,
+      "selected_stage": "control"
+    },
+    {
+      "file": "combined_run_control_errors.png",
+      "source_cell": 26,
+      "selected_stage": "control"
+    },
+    {
+      "file": "combined_run_control_gradcam.png",
+      "source_cell": 26,
+      "selected_stage": "control"
+    }
+  ],
+  "note": "Error-analysis figures are for control, not the trained combined model."
+}

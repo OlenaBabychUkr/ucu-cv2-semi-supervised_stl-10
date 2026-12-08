@@ -1,0 +1,128 @@
+[
+  {
+    "notebook": "stl10_adversarial_colab.ipynb",
+    "method": "adversarial",
+    "status": "Completed 100 epochs, clean/FGSM test and control error analysis; older plot cell remains at 15 epochs",
+    "source_sha256": "7d3a1e87002f01674cc2346058e6e60c9ee385d8b0b4870f82da134582969fff",
+    "source_cells": 26,
+    "source_cells_with_outputs": 12,
+    "integrated_path": "experiments/wrn_stl10/stl10_adversarial_colab.ipynb"
+  },
+  {
+    "notebook": "stl10_adversarial_selection_colab.ipynb",
+    "method": "at_selection_prototype",
+    "status": "Diagnostic prototype; setup interrupted, no measured results",
+    "source_sha256": "03badb3ae17b258c662e9ad84bc1ca03662a34004f4445ded7b65a1f7e67cf4e",
+    "source_cells": 12,
+    "source_cells_with_outputs": 1,
+    "integrated_path": "experiments/wrn_stl10/stl10_adversarial_selection_colab.ipynb"
+  },
+  {
+    "notebook": "stl10_cifar100_fixmatch_colab.ipynb",
+    "method": "cifar100_pretrain",
+    "status": "No completed experiment; saved Drive authorization cancelled",
+    "source_sha256": "74ff2b04cac818be5e21adaea30151741fb9f1d5138bf9cf1ab2dda68910e50c",
+    "source_cells": 18,
+    "source_cells_with_outputs": 2,
+    "integrated_path": "experiments/wrn_stl10/stl10_cifar100_fixmatch_colab.ipynb"
+  },
+  {
+    "notebook": "stl10_colab.ipynb",
+    "method": "data_visualization",
+    "status": "Visualization only; no classifier result",
+    "source_sha256": "9f692a5cec5c146c0784082a85447a0a7bbd32036ffca0a31624903a7a5a0d0c",
+    "source_cells": 13,
+    "source_cells_with_outputs": 6,
+    "integrated_path": "experiments/wrn_stl10/stl10_colab.ipynb"
+  },
+  {
+    "notebook": "stl10_combined_colab.ipynb",
+    "method": "combined_colab",
+    "status": "Implementation ready; no measured training results",
+    "source_sha256": "6e2c0f24d07f5ce0ed56a17ac2ef9cb0203dbc6feac8ba12bdee892e0f42ea8c",
+    "source_cells": 27,
+    "source_cells_with_outputs": 0,
+    "integrated_path": "experiments/wrn_stl10/stl10_combined_colab.ipynb"
+  },
+  {
+    "notebook": "stl10_combined_kaggle.ipynb",
+    "method": "combined_kaggle",
+    "status": "Implementation ready; no measured training results",
+    "source_sha256": "4fa4dd1da3aede0036ace11fa01008c04d94a65e03fde8c60cac438c83bb01ec",
+    "source_cells": 30,
+    "source_cells_with_outputs": 0,
+    "integrated_path": "experiments/wrn_stl10/stl10_combined_kaggle.ipynb"
+  },
+  {
+    "notebook": "stl10_fixmatch_augmentations_colab.ipynb",
+    "method": "fixmatch_short",
+    "status": "Completed 30+10 protocol; executed evidence archived",
+    "source_sha256": "31034c9226887faa9032afbb24a9d4dba6851abaa80e9229d56ee05366937eb4",
+    "source_cells": 21,
+    "source_cells_with_outputs": 11,
+    "integrated_path": "experiments/wrn_stl10/stl10_fixmatch_augmentations_colab.ipynb"
+  },
+  {
+    "notebook": "stl10_fixmatch_colab.ipynb",
+    "method": "fixmatch_original",
+    "status": "No saved execution results",
+    "source_sha256": "945c7f6ad10ed5aefafa36c5aabaaffb84ead5c851facd93ea1b5ee886681d09",
+    "source_cells": 17,
+    "source_cells_with_outputs": 0,
+    "integrated_path": "experiments/wrn_stl10/stl10_fixmatch_colab.ipynb"
+  },
+  {
+    "notebook": "stl10_fixmatch_warmup_colab.ipynb",
+    "method": "fixmatch_warmup",
+    "status": "100+100 results recovered from executed backup; current notebook regenerated",
+    "source_sha256": "4e53b4de0fc4165f3618acc3065f3cf4339a0c7b3128f8494877c762521bde3a",
+    "source_cells": 25,
+    "source_cells_with_outputs": 0,
+    "integrated_path": "experiments/wrn_stl10/stl10_fixmatch_warmup_colab.ipynb"
+  },
+  {
+    "notebook": "stl10_ict_colab.ipynb",
+    "method": "ict",
+    "status": "Legacy 100+100 results archived; revised diagnostics not yet measured",
+    "source_sha256": "82730f662b9a5780471ec494ca0b050a84f6ffa42f9a9f0a0c464400b95c59a2",
+    "source_cells": 25,
+    "source_cells_with_outputs": 0,
+    "integrated_path": "experiments/wrn_stl10/stl10_ict_colab.ipynb"
+  },
+  {
+    "notebook": "stl10_pseudolabels_colab.ipynb",
+    "method": "fixed_pseudolabels",
+    "status": "Completed 30+10 protocol; executed evidence archived",
+    "source_sha256": "c2ac9d326c955e65052ccaf2780ecaacc70c58b0eaadad533b8ac56ca3257ed8",
+    "source_cells": 17,
+    "source_cells_with_outputs": 9,
+    "integrated_path": "experiments/wrn_stl10/stl10_pseudolabels_colab.ipynb"
+  },
+  {
+    "notebook": "stl10_vat_bn_fix_colab.ipynb",
+    "method": "vat_fix_prototype",
+    "status": "Diagnostic prototype; no measured results",
+    "source_sha256": "339983bedf9ca5213aa21e7d49fc672d653f6cde86792209d4edf53d40d666df",
+    "source_cells": 13,
+    "source_cells_with_outputs": 0,
+    "integrated_path": "experiments/wrn_stl10/stl10_vat_bn_fix_colab.ipynb"
+  },
+  {
+    "notebook": "stl10_vat_colab.ipynb",
+    "method": "vat",
+    "status": "Legacy 100+100 results archived; no measured BN-corrected results",
+    "source_sha256": "645adcab30f08182beb88991982a0edb62136e0663b60a7a22e7f28ad1e9ec24",
+    "source_cells": 25,
+    "source_cells_with_outputs": 0,
+    "integrated_path": "experiments/wrn_stl10/stl10_vat_colab.ipynb"
+  },
+  {
+    "notebook": "notebooke1cb249647.ipynb",
+    "method": "combined_kaggle_observed",
+    "status": "Executed Kaggle snapshot: explicitly finalized at 49/100 epochs; validation-best epoch 0; control error analysis succeeded; no displayed combined test table or taxonomy counts.",
+    "source_sha256": "baa839b7c6d166d4faa11204f7432035250a66d0fee738bf459caa5ad2e95cd3",
+    "source_cells": 33,
+    "source_cells_with_outputs": 16,
+    "integrated_path": "reports/evidence/notebooks/notebooke1cb249647.ipynb"
+  }
+]

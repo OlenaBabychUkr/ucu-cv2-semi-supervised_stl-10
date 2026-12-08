@@ -4,3 +4,16 @@ checkpoints/
 *.pt
 __pycache__/
 .ipynb_checkpoints/
+
+# Local training artifacts; keep only curated report evidence in Git.
+runs/
+data/
+cv_hw2_experiments/
+_shared_wrn_revised_baselines/
+events.out.tfevents.*
+*.pth
+*.ckpt
+*.zip
+*.tar.gz
+.venv/
+experiments/wrn_stl10/backups/

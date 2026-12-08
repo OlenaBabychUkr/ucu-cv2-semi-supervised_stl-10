@@ -82,3 +82,17 @@ python error_analysis.py \
     --summarize-taxonomy results_error_analysis/errors_to_label.csv \
     --fig-dir figures
 ```
+
+## Additional WideResNet experiments and report
+
+Експерименти з використання нерозмічених даних STL10.
+
+- [Короткий звіт українською](reports/STL10_REPORT.md) — результати, error analysis та обмеження.
+- [WideResNet з нуля](experiments/wrn_stl10/README.md) — Python-код, CLI, усі Colab/Kaggle-ноутбуки, FixMatch/VAT/ICT/Adversarial/Combined.
+- [Спільний Kaggle-ноутбук](experiments/wrn_stl10/stl10_combined_kaggle.ipynb) — чотири loss в одній моделі.
+- [Виконаний Kaggle-запуск](reports/evidence/notebooks/notebooke1cb249647.ipynb) — combined 49 епох, результати та error analysis control.
+- [Джерела результатів](reports/evidence/notebooks) — виконані snapshots; [інвентар ноутбуків](reports/evidence/notebook_inventory.json).
+
+У корені збережено початковий pipeline: `extract_features.py` → `ssl_core.py` / `run_experiments.py` → `analysis.py` / `error_analysis.py`, окремі `zero_shot.py` та `fixmatch.py`. Гіпотези колег — у [journal.md](journal.md), інструкції — у [HOWTO_hypothesis.md](HOWTO_hypothesis.md).
+
+Frozen-feature і end-to-end експерименти мають різні протоколи; їхні абсолютні accuracy не є контрольованим порівнянням методів. Короткий звіт охоплює WRN-протокол; повне походження вимірювань збережено в `reports/evidence/`.

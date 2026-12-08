@@ -1,0 +1,8 @@
+{
+  "source": "notebooks/adversarial_completed.ipynb",
+  "source_sha256": "7d3a1e87002f01674cc2346058e6e60c9ee385d8b0b4870f82da134582969fff",
+  "cell": 21,
+  "selected_stage": "control",
+  "selection_evidence": "Selected by validation: control | test accuracy: 0.50425",
+  "note": "The earlier dynamics cell in this snapshot still displays 15 epochs; it is not the completed result."
+}
