@@ -1,0 +1,4 @@
+exp,mode,labels_per_class,n_unlabeled,seed,steps,best_step,best_val_acc,test_acc,elapsed_s,ckpt_path,tacc_airplane,tacc_bird,tacc_car,tacc_cat,tacc_deer,tacc_dog,tacc_horse,tacc_monkey,tacc_ship,tacc_truck
+E11,supervised,25,0,0,4000,1400,0.408,0.404125,323.4,/content/drive/MyDrive/stl10_illia/checkpoints/fixmatch_supervised_k25_s0.pt,0.5275,0.28375,0.505,0.31875,0.33375,0.29875,0.43625,0.415,0.55875,0.36375
+E11,fixmatch_clean,25,3750,0,4000,3800,0.47,0.475625,1502.1,/content/drive/MyDrive/stl10_illia/checkpoints/fixmatch_fixmatch_clean_k25_s0.pt,0.75875,0.31875,0.69,0.22375,0.42,0.1675,0.61,0.52625,0.59625,0.445
+E11,fixmatch_stl_unlabeled,25,20000,0,4000,2800,0.443,0.445375,1404.6,/content/drive/MyDrive/stl10_illia/checkpoints/fixmatch_fixmatch_stl_unlabeled_k25_s0.pt,0.6125,0.22875,0.58625,0.26125,0.51,0.20375,0.455,0.56375,0.57625,0.45625

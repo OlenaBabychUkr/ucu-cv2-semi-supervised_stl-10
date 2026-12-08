@@ -112,4 +112,13 @@ Negative results count.
   Competing: the strict `0.95` confidence threshold + strong augmentations filter out most OOD images, so `stl_unlabeled` (20k) matches or beats `clean` U (3.75k) thanks to more confident in-domain examples.
 - **Ran:** `fixmatch.py` (`WideResNet-28-2`, 96×96, SGD + cosine + EMA, 4000 steps, 25 labels/class, seed 0) in 3 modes: `supervised` vs `fixmatch_clean` (3750 U, measuring `pseudo_acc`) vs `fixmatch_stl_unlabeled` (20k U). Best checkpoint chosen on `val` only.
 - **Result:**
-- **Conclusion:**
+  - `supervised`: `best_val = 40.80%` (step 1400), `test_acc = 40.41%`.
+  - `fixmatch_clean` (`3750` clean U): `best_val = 47.00%` (step 3800), `test_acc = 47.56%` (`+7.15 pp` vs supervised). Mask pass rate (`>=0.95`) climbs `2.1% -> 50.4%` and `pseudo_acc` climbs `50.6% -> 61.3%` (60.9% at step 4000). Strongest per-class gains: `airplane` (`52.8% -> 75.9%`), `car` (`50.5% -> 69.0%`), `horse` (`43.6% -> 61.0%`), while fine-grained animal classes (`cat` `31.9% -> 22.4%`, `dog` `29.9% -> 16.8%`) lose accuracy.
+  - `fixmatch_stl_unlabeled` (`20000` official U with OOD): `best_val = 44.30%` (step 2800), `test_acc = 44.54%` (`+4.13 pp` vs supervised, `-3.02 pp` behind `clean` despite 5.3× more U). Mask pass rate stays ~9–10 pp lower (`41.2%` at step 4000); `val_acc` peaks at step 2800 (`44.3%`) and drifts down (`41.1–42.5%`) as more OOD images pass `0.95`.
+- **Conclusion:** Hypothesis **confirmed** (and competing hypothesis rejected). Unlike frozen random features (`E2`), end-to-end FixMatch from scratch learns useful features from unlabelled images (`+7.15 pp` clean, `+4.13 pp` OOD) with zero ImageNet leakage. However, `0.95` + strong augmentations only partially filter OOD: `stl_unlabeled` trails `clean` by `3.02 pp` and degrades after step 2800. Limitations: single seed (`seed=0`) and 4,000-step budget (`fixmatch_clean` had not plateaued by step 4000).
+
+## E11b — FixMatch BatchNorm momentum & EMA lag (bug fix), 2026-12-07
+- **Observed:** First run of `fixmatch.py` (`supervised` mode) kept EMA `val_acc` stuck near random (`0.101–0.112`) for the first 1,000 steps and collapsed from `0.358` (step 1800) to `0.166` (step 2400) even though `loss_s` dropped to `0.008`.
+- **Cause:** Copied `BatchNorm2d(momentum=0.001)` + `ema_decay=0.999` from 1M-step FixMatch defaults into a 4,000-step training run, creating a ~2,000-step double lag in EMA BatchNorm running statistics.
+- **Fix:** Switched to PyTorch default `BatchNorm2d(momentum=0.1)` and `ema_decay=0.99`, and logged `raw_val_acc` alongside EMA `val_acc`. Re-run immediately converged (`val_acc = 0.368` at step 200, peak `0.408` supervised, `0.470` FixMatch clean).
+- *(LLM appendix: bug in LLM-written training config, caught via stalled validation curve inspection.)*

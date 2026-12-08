@@ -1,0 +1,69 @@
+err_num,test_idx,true_class,pred_class,conf,true_prob,category,notes
+1,107,airplane,ship,0.4577,0.4524,ambiguous_multi,seaplane surrounded by boats in harbor
+2,516,airplane,truck,0.4222,0.2259,occlusion_crop,extreme close-up of orange tail fin only
+3,888,truck,car,0.6244,0.293,look_alike,vintage 1940s pickup front resembles classic car
+4,1042,truck,car,0.5593,0.3888,look_alike,vintage pickup front cropped resembles classic car
+5,1117,truck,car,0.5008,0.4557,look_alike,vintage red truck front grille resembles classic car
+6,1160,truck,car,0.6185,0.3403,look_alike,vintage open-top fire truck resembles classic car
+7,1305,truck,car,0.6707,0.2505,look_alike,dark truck cab front resembles large car/SUV
+8,1408,truck,car,0.8307,0.1283,look_alike,antique fire truck front resembles vintage car
+9,1411,truck,car,0.6101,0.2976,unusual_pose_bg,overhead top-down angle of truck on highway
+10,1513,truck,car,0.7923,0.1821,look_alike,vintage green truck front resembles classic car
+11,1577,truck,car,0.3144,0.2176,look_alike,old truck front in cluttered scene
+12,2394,bird,dog,0.7658,0.0774,unusual_pose_bg,lying/dead bird in collapsed pose
+13,2398,bird,cat,0.5775,0.3852,occlusion_crop,owl heavily occluded behind blue cage bars
+14,2554,car,truck,0.4622,0.4471,look_alike,white SUV/pickup utility vehicle on car/truck boundary
+15,2891,car,truck,0.6766,0.2523,unusual_pose_bg,car flipped vertically upside down
+16,2959,car,truck,0.7774,0.1885,look_alike,boxy utility mini-truck labeled car
+17,3003,car,truck,0.5356,0.3829,look_alike,ambulance van on car/truck boundary
+18,3046,car,truck,0.6012,0.3409,look_alike,vintage boxy antique car resembles old truck
+19,3057,car,truck,0.4599,0.3927,look_alike,commercial van on car/truck boundary
+20,3100,car,airplane,0.3952,0.259,occlusion_crop,car heavily occluded behind tree branches
+21,3206,cat,bird,0.5344,0.4283,image_quality,low-res camouflaged curled spotted animal
+22,3257,cat,dog,0.967,0.0157,label_noise,golden retriever dog mislabeled as cat
+23,3274,cat,deer,0.7403,0.2184,occlusion_crop,caracal partially occluded behind twigs/branches
+24,3281,cat,deer,0.5806,0.3205,occlusion_crop,caracal lying behind dense wire fence
+25,3282,cat,dog,0.6587,0.2574,ambiguous_multi,black cat and dog together in frame
+26,3283,cat,monkey,0.5288,0.2969,unusual_pose_bg,wild cat climbing vertical tree trunk like monkey
+27,3323,cat,deer,0.7834,0.1714,look_alike,tan caracal wild cat resembles small deer
+28,3326,cat,deer,0.4848,0.2323,look_alike,tan caracal side/rear resembles deer
+29,3366,cat,deer,0.3466,0.3259,look_alike,caracal in profile in brush resembles deer
+30,3468,cat,deer,0.8206,0.1598,look_alike,caracal in grass with long ears resembles deer
+31,3593,cat,dog,0.7827,0.1417,look_alike,caracal on leash walking like slender dog
+32,3617,cat,deer,0.493,0.4925,look_alike,caracal resting in grass resembles deer
+33,3662,cat,deer,0.4317,0.3953,occlusion_crop,caracal occluded behind chain-link fence
+34,3700,cat,deer,0.8028,0.1558,unusual_pose_bg,caracal seen from behind lying in grass
+35,3726,cat,dog,0.8444,0.0509,look_alike,caracal with short brown coat resembles dog
+36,3886,cat,dog,0.5245,0.3995,occlusion_crop,wild cat kitten partially occluded in person's arms
+37,3916,cat,deer,0.7242,0.1322,look_alike,caracal profile with long ears resembles deer
+38,3921,cat,deer,0.4714,0.4656,unusual_pose_bg,caracal seen directly from behind
+39,3961,cat,dog,0.6803,0.2799,look_alike,caracal sitting in harness like a dog
+40,4025,deer,dog,0.6764,0.0844,occlusion_crop,piebald deer in bushes with head hidden
+41,4095,deer,cat,0.3948,0.3041,occlusion_crop,deer face close-up occluded behind fence bars
+42,4195,deer,horse,0.6177,0.3168,occlusion_crop,deer cropped without head/antlers looks like horse body
+43,4207,deer,cat,0.6266,0.08,occlusion_crop,extreme close-up of animal backs only with no head
+44,4268,deer,horse,0.5061,0.2744,look_alike,deer lying in fenced pasture resembles horse
+45,4274,deer,monkey,0.4022,0.1186,unusual_pose_bg,deer lying dead on road in unusual pose
+46,4520,deer,monkey,0.4386,0.1074,unusual_pose_bg,deer suspended upside-down vertically
+47,4740,deer,horse,0.7417,0.1883,occlusion_crop,deer behind cage bars in dark lighting
+48,4897,dog,cat,0.5594,0.4052,look_alike,small black fluffy dog resembles black cat
+49,4962,dog,horse,0.6515,0.2533,unusual_pose_bg,dog in woodchip horse-arena setting with handler
+50,4973,dog,cat,0.9519,0.0226,look_alike,black pointy-eared dog silhouette resembles cat
+51,4975,dog,cat,0.2064,0.0928,image_quality,extremely dark blurry low-contrast photo
+52,5042,dog,cat,0.851,0.118,unusual_pose_bg,small black dog sitting/grooming in cat-like pose
+53,5095,dog,cat,0.8699,0.0903,look_alike,small dark curled puppy resembles sleeping cat
+54,5112,dog,cat,0.939,0.0389,image_quality,very dark low-contrast top-down view of black dog
+55,5150,dog,cat,0.5913,0.3806,look_alike,black pointy-eared dog resembles black cat
+56,5257,dog,cat,0.5224,0.4575,image_quality,very dark photo with glowing green eyes
+57,5499,dog,cat,0.616,0.1602,unusual_pose_bg,dog lying flat/stretched on stones
+58,5514,dog,cat,0.602,0.3674,look_alike,small black pointy-eared dog resembles cat
+59,5730,horse,dog,0.4716,0.4194,occlusion_crop,miniature horse tightly cropped next to another animal
+60,5800,horse,deer,0.4462,0.4031,unusual_pose_bg,horse viewed strictly head-on with narrow silhouette
+61,5935,horse,dog,0.8129,0.143,image_quality,heavy motion blur on running horse
+62,6119,horse,deer,0.505,0.3037,look_alike,young brown foal closely resembles deer
+63,6146,horse,truck,0.4119,0.2205,ambiguous_multi,very dark photo of horse harnessed to carriage/vehicle
+64,6366,horse,dog,0.6796,0.0416,occlusion_crop,cropped close-up of pony back/mane with no head
+65,6488,monkey,bird,0.5955,0.1073,unusual_pose_bg,distant monkey perched on narrow pole like a bird
+66,6600,monkey,dog,0.6581,0.0959,unusual_pose_bg,monkey viewed directly from behind
+67,6694,monkey,bird,0.8281,0.1058,unusual_pose_bg,dark monkey perched on diagonal bars like a bird
+68,7944,ship,bird,0.7267,0.1542,ambiguous_multi,three flying birds in foreground in front of ship
